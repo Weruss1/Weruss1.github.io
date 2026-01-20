@@ -1,0 +1,127 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #121826; /* Очень темный синий/серый фон */
+    color: #e2e8f0;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #1e293b;
+    color: #fcd34d; /* Желтый/Золотой для заголовков */
+    padding: 20px;
+    text-align: center;
+    border-bottom: 3px solid #334155;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.2em;
+}
+
+main {
+    display: flex;
+    max-width: 1400px;
+    margin: 20px auto;
+    gap: 20px;
+    padding: 0 15px;
+}
+
+/* --- НАВИГАЦИЯ (Сайдбар) --- */
+#region-nav {
+    flex: 0 0 220px; /* Фиксированная ширина для навигации */
+    padding: 15px 10px;
+    background-color: #1e293b;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    height: fit-content;
+    position: sticky; /* Фиксация при прокрутке */
+    top: 10px;
+}
+
+.nav-btn {
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border: none;
+    background-color: transparent;
+    color: #cbd5e1;
+    text-align: left;
+    cursor: pointer;
+    font-size: 1rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background-color: #334155;
+    color: #fcd34d;
+}
+
+.nav-btn.active {
+    background-color: #3b82f6; /* Яркий синий для активного элемента */
+    color: white;
+    font-weight: bold;
+    border-left: 5px solid #fcd34d;
+}
+
+/* --- ОСНОВНОЙ КОНТЕНТ --- */
+#content-wrapper {
+    flex-grow: 1;
+    background-color: #1e293b;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+#region-content-display h2 {
+    color: #60a5fa; /* Светло-синий для заголовков контента */
+    font-size: 2em;
+    border-bottom: 2px solid #334155;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+#region-content-display h3 {
+    color: #fcd34d;
+    margin-top: 30px;
+    padding-left: 10px;
+    border-left: 3px solid #fcd34d;
+}
+
+#region-content-display p {
+    line-height: 1.7;
+    padding-left: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+    background-color: #1e293b;
+    border-top: 1px solid #334155;
+    color: #94a3b8;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    main {
+        flex-direction: column;
+    }
+    #region-nav {
+        flex: none;
+        width: 100%;
+        position: static;
+        border-radius: 0;
+        padding: 10px 5px;
+        margin: -15px auto 20px auto; /* Сдвигаем вверх */
+        box-shadow: none;
+    }
+    .nav-btn {
+        width: auto;
+        display: inline-block; /* Кнопки в ряд на мобильном */
+        margin: 5px;
+    }
+}
